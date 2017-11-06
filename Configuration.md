@@ -1,11 +1,44 @@
-Basic config info
+The client and server APIs work use configuration to controls many of the runtime aspects.
 
-1. Client and server have configuration options
-2. Configuration may be done in code via Server / ServerConfig or Client / ClientConfig, or loaded from a config file
-3. Config files are defined in YAML, i.e. it's a relatively terse descriptive format of the endpoints and other info you need for either a server
-4. OPC UA uses serde for serialization so if YAML is a problem for some reason, other formats could be supported, but so far it's working out nicely.
-5. Look at the samples/client.conf and samples/server.conf for example files. These are automatically created by unit tests so they are always up to date.
-6. Look at the test cases that generate these files to learn how to do the same thing programmatically
+* Location of certificates and private keys
+* Endpoints - their path, security policy and message mode
+* Users - which users may connect to which endpoints and their credentials
+* Trust - flags that control how certificates are trusted
+
+Configuration can be done programmatically when a `Server` or `Client` object is being constructed. Each has a corresponding `ServerConfig` and `ClientConfig` that sets it up. These config objects may be built in code, or they can be read from file, or a combination of each.
+
+When they are read from file, the code will do something like this
+
+```
+let mut server = Server::new(ServerConfig::load(&PathBuf::from("../server.conf")).unwrap());
+```
+
+This reads the file into a ServerConfig and the server is constructed from that. Obviously this example assumes there is no problem with reading that file path otherwise the unwrap() would cause a panic.
+
+Look at the samples/client.conf and samples/server.conf for example files. These are automatically created by unit tests so they are always up to date.
+
+Configuration files are YAML, so they are a relatively readable format. For example, here is a client file.
+
+```yaml
+---
+application_name: OPC UA Sample Client
+application_uri: "urn:SampleClient"
+create_sample_keypair: true
+trust_server_certs: true
+product_uri: ""
+pki_dir: ./pki
+default_endpoint: sample_none
+user_tokens: 
+  sample_user: 
+    user: sample
+    password: sample1
+endpoints: 
+  sample_basic128rsa15: 
+    url: "opc.tcp://127.0.0.1:4855/"
+    security_policy: Basic128Rsa15
+    security_mode: SignAndEncrypt
+    user_token_id: anonymous
+```
 
 ## Server
 
