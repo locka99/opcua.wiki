@@ -2,6 +2,8 @@
 
 This wiki will contain things related to the project that aren't necessarily suitable for the general README.md file.
 
+* [Configuration](Configuration)
+
 ## Wishlist / Aspiration
 
 The readme says what the project is but doesn't say where the project wants to go, or areas of improvement. So let's list some here.
