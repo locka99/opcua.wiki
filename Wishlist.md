@@ -12,21 +12,25 @@ codes, or is it better to say Good and BadUnexpected.
 7. Consider if tools that read OPC UA schemas can be written in Rust, possibly at runtime instead of NodeJS, or if that's too much bother.
 8. Consider if some mini convenience crates can be used to reduce the amount of code crud, e.g. replacing nested if statements with a match!() command or similar.
 
+# Network IO
+
+1. At this time, the TCP transport for OPC UA is written via Rust's standard network APIs but it leaves something to be desired. e.g. listen and read_exact will block forever which interfere with server robustness and leave it potentially open to attack.
+   1. Investigate if tokio-core can replace the existing transport
+2. There is no https support at all. Perhaps TLS can be supported with a small amount of work, related to work on tokio
+3. Implement multiple chunks. The client / server may like messages to be broken up into chunks to send over the wire. The current comms layer only supports one chunk although the chunking functionality is already written.
+
 # Client
 
 The client lags behind the server in terms of functionality and testing. It can connect to a server anonymously over unsecured channel and ask for some values.
 
-It should be able to:
-
-1. Log on with a username and password during activate session
-2. Cryptographic support.
+1. Implement Log on with a username and password during activate session
+2. Add cryptographic support.
    1. Create a pki key structure including storing server certs in rejected
    2. Validate server cert for trust
    3. Exchange nonce and signatures
-3. Subscription and item monitoring. The ability to create a subscription to zero or more items and to monitor those items.
-4. Sample client should be able to exercise the client functionality
+3. Add subscription and item monitoring. The ability to create a subscription to zero or more items and to monitor those items. 
+4. Sample client should be able to exercise all of this functionality
 5. Conform to an OPC UA profile for embedded clients
-6. It would be nice to implement a sample client that does something useful, e.g. implements an http server so a consumer can read values over http request or even over a websocket. Another interesting idea might be an MQTT / OPC UA bridge, all written with Rust - i.e. values change in server, client pushes events over MQTT.
 
 # Server
 
@@ -38,6 +42,7 @@ The server is the main focus of development.
 4. Test all modes of item monitoring, e.g. publish / report modes
 5. Timeouts on dead sessions
 6. Robust limit enforcements to prevent objects exceeding published limits
+7. Discovery server support i.e. the ability to be a discovery server and the ability to publish its availability to another discovery server.
 
 # Crypto
 
@@ -53,12 +58,20 @@ Replacing OpenSSL requires Rust implementations of the following, preferably fro
 6. PKCS1 and OAEP padding
 7. Asymmetric signing/verification with RSA + SHA-1 or SHA-256
 
-# Comms 
+# Samples
 
-The communication layer is how stuff is sent back and forth between client and server. Technically the client and server will have different layers for their purpose, but they'll be treated as one for this list.
+## Complex server
 
-1. Investigate using tokio. The current networking layer is over sockets with a polling loop. Tokio is likely to be much more efficient, especially for servers looking to serve multiple clients for less resources.
-2. Implement multiple chunks. The client / server may like messages to be broken up into chunks to send over the wire. The current comms layer only supports one chunk although the chunking functionality is already written.
+At the moment there is a simple server - a very simple server that changes a few values. A more complex server needs to be created that:
+
+1. Exercises every basic type, arrays, read & write support for variables.
+2. Provides a admin console to monitor activity - active sessions, subscriptions etc. This console can become part of the server api in time. Ideally the console should be http.
+
+## More samples
+
+1. It would be nice to implement a sample client that does something useful, 
+   1. Implement an http server so a consumer can read values over http request or even over a websocket. 
+   2. Write MQTT / OPC UA bridge, all written with Rust - i.e. values change in server, client pushes events over MQTT.
 
 # Testing
 
