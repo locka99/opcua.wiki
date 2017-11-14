@@ -37,7 +37,7 @@ The server is the main focus of development.
 
 1. X509 user token identity support
 2. Activate session resumption. If a client disconnects from a server and tries to resume, the server should hold the dead session in storage and allow it to be reconnected. Perhaps the server holds the last 5 sessions in cold storage 
-3. Fix performance / lost messages in subscription monitoring. Clients connected to the existing implementation complain of duplicate acknowledgements and other glitches which suggest it is dropping packets.
+3. Fix performance / lost messages in subscription monitoring. Clients connected to the existing implementation complain of duplicate acknowledgements and other glitches which suggest it is dropping packets. (https://github.com/locka99/opcua/issues/5)
 4. Test all modes of item monitoring, e.g. publish / report modes
 5. Timeouts on dead sessions
 6. Robust limit enforcements to prevent objects exceeding published limits
