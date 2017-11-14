@@ -13,9 +13,9 @@ When they are read from file, the code will do something like this
 let mut server = Server::new(ServerConfig::load(&PathBuf::from("../server.conf")).unwrap());
 ```
 
-This reads the file into a ServerConfig and the server is constructed from that. Obviously this example assumes there is no problem with reading that file path otherwise the unwrap() would cause a panic.
+This reads the file into a `ServerConfig` and the server is constructed from that. Obviously this example assumes there is no problem with reading that file path otherwise the `unwrap()` would cause a panic.
 
-Look at the samples/client.conf and samples/server.conf for example files. These are automatically created by unit tests so they are always up to date.
+Look at the `samples/client.conf` and `samples/server.conf` for example files. These are automatically created by unit tests so they are always up to date.
 
 Configuration files are YAML, so they are a relatively readable format. For example, here is a client file.
 
@@ -27,7 +27,7 @@ create_sample_keypair: true
 trust_server_certs: true
 product_uri: ""
 pki_dir: ./pki
-default_endpoint: sample_none
+default_endpoint: sample_basic128rsa15
 user_tokens: 
   sample_user: 
     user: sample
@@ -39,6 +39,8 @@ endpoints:
     security_mode: SignAndEncrypt
     user_token_id: ANONYMOUS
 ```
+
+So this client defines a default endpoint `sample_basic128rsa15` which is set up to point to `opc.tcp://127.0.0.1:4855` with `Basic128Rsa15` encryption and using `ANONYMOUS` identity. We could edit the file to use `sample_user` as the identity in which case the client would connect with the supplied user/pass.
 
 ## Server
 
