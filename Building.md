@@ -9,7 +9,7 @@ Linux this should be straightforward providing you have installed OpenSSL packag
 
 ## Mac OS X
 
-TBD - but essentially you need OpenSSL
+TBD. OpenSSL obviously plus a latest Rust.
 
 ## Windows
 
