@@ -17,10 +17,10 @@ The following security policies are supported.
 * Basic256
 * Basic256Rsa256
 
-### User identities 
+# User identities 
 
 The server supports the following user identities
 
-1. Anonymous/None, i.e. no authentication
+1. Anonymous, i.e. no authentication
 2. User/password - plaintext password only
 
