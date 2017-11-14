@@ -71,6 +71,7 @@ At the moment there is a simple server - a very simple server that changes a few
 1. It would be nice to implement a sample client that does something useful, 
    1. Implement an http server so a consumer can read values over http request or even over a websocket. 
    2. Write MQTT / OPC UA bridge, all written with Rust - i.e. values change in server, client pushes events over MQTT.
+2. Implement a sample server that acts as a proxy to 2 or more other OPC UA servers.
 
 # Testing
 
